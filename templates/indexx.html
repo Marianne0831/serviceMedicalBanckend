@@ -1,0 +1,23 @@
+
+
+<!DOCTYPE html>
+<html>
+<head></head>
+<body>
+ 
+{% load static %}
+
+<h1>Hello World!</h1>
+<p>Welcome to my first Django project!</p>
+
+<nav>
+    <ul>
+      <li><a href="{% url 'patients' %}">patients</a></li> 
+      <li><a href="{% url 'consultation' %}">consultations</a></li>
+      <li><a href="{% url 'stockage' %}">stockageMedicaments</a></li>
+    </ul>
+</nav>
+
+
+</body>
+</html>

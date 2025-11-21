@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+
+{% block title %}Liste e des consultations{% endblock title %}
+
+{% block content %}
+  <h2>Information sur les Consultations</h2>
+
+
+  <nav>
+    <ul>
+      <li><a href="{% url 'indexx' %}">Accueil</a></li> 
+      <li><a href="{% url 'patients' %}">patients</a></li>
+      <li><a href="{% url 'stockage' %}">stockageMedicaments</a></li>
+    </ul>
+  </nav>
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Ordonance</th>
+        <th>DateMedication</th>
+        <th>DateProRDV</th>
+        <th>NomMedecin</th>
+        <th>Modifier Consultation</th>
+        <th>Supprimer Consultation</th>
+
+      </tr>
+    </thead>
+    <tbody>
+      {% for consultation in LConsultation %}
+        <tr>
+          <td>{{ consultation.Ordonance }}</td>
+          <td>{{ consultation.DateMedication }}</td>
+          <td>{{ consultation.DateProRDV }}</td>
+          <td>{{ consultation.NomMedecin }}</td>
+           <td><a href="{% url 'ModifierConsultations' consultation.id %}">Modifier</a>
+          </td>
+          <td>
+            <a href="{% url 'SupprimerConsultations' consultation.id %}">Supprimer</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="6">Aucune information enregistré pour le moment.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+    <a href="{% url 'AjoutConsultations' %}">Ajouter</a>
+
+{% endblock content %}
+

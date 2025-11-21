@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Modifier Consultation{% endblock title %}
+
+{% block content %}
+    <h2>Modification de la consultation</h2>
+
+    <!-- Formulaire de modification d'une consultation -->
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Modifier</button>
+    </form>
+
+{% endblock content %}

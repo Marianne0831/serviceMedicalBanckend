@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Supprimer Patient{% endblock title %}
+
+{% block content %}
+    <h2>Suppression du patient</h2>
+    <p>Voulez-vous vraiment supprimer le patient : <strong>{{ patient }}</strong> ?</p>
+    <a href="{% url 'patients' %}">Annuler</a>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Supprimer</button>
+    </form>
+{% endblock content %}

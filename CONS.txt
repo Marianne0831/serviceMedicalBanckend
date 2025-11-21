@@ -1,0 +1,143 @@
+ADMIN.PY
+from django.contrib import admin
+
+from .models import Consultation
+# Register your models here.
+new_var = Consultation
+@admin.register(new_var)
+class ConsultationAdmin(admin.ModelAdmin):
+    list_display = ['Ordonance']
+	
+	-------------------------------------------------------------------
+	
+	APPS.PY
+	
+from django.apps import AppConfig
+
+
+class ConsultationConfig(AppConfig):
+    default_auto_field = 'django.db.models.BigAutoField'
+    name = 'Consultation'
+
+--------------------------------------------------------------------------
+FORMS.PY
+
+from django import forms
+from .models import Consultation
+
+
+class ConsultationForm(forms.ModelForm):
+
+    class Meta:
+        model = Consultation
+        fields = '__all__'
+        labels = {
+            'id': 'id',
+            'Ordonance': 'Ordonance',
+            'DateMedication': 'DateMedication',
+            'DateProRDV': 'DateProRDV',
+            'NomMedecin': 'NomMedecin',
+        }
+
+
+        widgets = {
+            'Ordonance': forms.TextInput(attrs={'class': 'form-control'}),
+            'DateMedication': forms.DateInput(attrs={'class': 'form-control'}),
+            'DateProRDV': forms.DateInput(attrs={'class': 'form-control'}),
+            'NomMedecin': forms.TextInput(attrs={'class': 'form-control'}),
+        }
+--------------------------------------------------------------------------
+MODELS.PY
+from django.db import models
+
+class Consultation(models.Model):
+   Ordonance = models.TextField()
+   DateMedication = models.DateField()
+   DateProRDV = models.DateField()
+   NomMedecin = models.CharField(max_length=255)
+
+
+def __str__(self):
+    return f"{self.Ordonance} {self.DateMedication}"
+
+----------------------------------------------------------------------
+from django.urls import path   
+from Consultations.views import modifier_Consultation, supprimer_Consultation, vue_Consultation, vue_ajouter_Consultation
+
+urlpatterns = [
+path('Consultation/', vue_Consultation, name='consultation'),
+path('AjoutConsultation/',vue_ajouter_Consultation, name='AjoutConsultations'),
+path('ModifierConsultation/<int:pk>/',modifier_Consultation, name='ModifierConsultations'),
+path('SupprimerConsultation/<int:pk>/',supprimer_Consultation, name="SupprimerConsultations"),
+
+]
+---------------------------------------------------------------------------
+VIEWS.PY
+from django.shortcuts import redirect, render
+from Consultation.forms import ConsultationForm
+from .models import Consultation
+
+
+def vue_Consultation(request):
+    consultation = Consultation.objects.all()
+    context = {'LConsultation': consultation}
+    return render(request, 'Consultation.html', context)
+
+def vue_ajouter_Consultation(request):
+    if request.method == 'POST':
+        form = ConsultationForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('consultation')  
+    else:      
+      form = ConsultationForm()
+    return render(request, 'ajouterConsultation.html', {'form': form})
+
+
+
+def modifier_Consultation(request, pk):
+    consultation = Consultation.objects.get(id=pk)
+    if request.method == 'POST':
+        form = ConsultationForm(request.POST, instance=consultation)
+        if form.is_valid():
+            form.save()
+            return redirect('consultation')
+    else:
+        form = ConsultationForm(instance=consultation)
+    return render(request, 'modifierConsultation.html', {'form': form})
+
+
+
+def supprimer_Consultation(request, pk):
+    consultation = Consultation.objects.get(id=pk)
+    if request.method == 'POST':
+         consultation.delete()
+         return redirect('consultation')
+    return render(request, 'supprimerConsultation.html', {'patient': consultation})
+
+---------------------------------------------------------------------
+URLPATTERN RACINE
+
+    path('Consultation/', include("Consultations.urls")),
+-----------------------------------------------------------------------
+
+
+class StockageMedicament(models.Model):
+   DateFabrication = models.DateField()
+   DatePeremptiom = models.DateField()
+   libelle = models.CharField()
+   Indication = models.TextField()
+---------------------------------------------------------------------------
+    path('StockageMed/', vue_StockageMed, name='stockage'),
+--------------------------------------------------------------------------
+@admin.register(StockageMedicament)
+class StockageMedicamentAdmin(admin.ModelAdmin):
+    list_display = ['DateFabrication']
+-----------------------------------------------------------------------
+    path('StockageMed/', include("Patients.urls")),
+--------------------------------------------------------------------------
+def vue_StockageMed(request):
+    Stockage = StockageMedicament.objects.all()
+    context = {'LStockage': Stockage}
+    return render(request, 'StockageMed.html', context)
+

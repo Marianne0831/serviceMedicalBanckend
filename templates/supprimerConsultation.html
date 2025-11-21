@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Supprimer Consultation{% endblock title %}
+
+{% block content %}
+    <h2>Suppression de la consultation</h2>
+
+    <!-- Formulaire de suppression d'une consultation -->
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Supprimer</button>
+    </form>
+
+{% endblock content %}

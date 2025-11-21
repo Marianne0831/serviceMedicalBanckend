@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Ajouter Patient{% endblock title %}
+
+{% block content %}
+    <h1>Veuillez ajouter un nouveau patient</h1>
+
+    <!-- Formulaire d'ajout d'un patient -->
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Ajouter</button>
+    </form>
+
+{% endblock content %}

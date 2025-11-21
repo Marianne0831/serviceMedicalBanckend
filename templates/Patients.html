@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+
+{% block title %}Liste des patients{% endblock title %}
+
+{% block content %}
+  <h2>Liste des patients enregistrés</h2>
+  <nav>
+    <ul>
+      <li><a href="{% url 'indexx' %}">Accueil</a></li> 
+      <li><a href="{% url 'consultation' %}">consultations</a></li>
+      <li><a href="{% url 'stockage' %}">stockageMedicaments</a></li>
+    </ul>
+  </nav>
+  
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Prénom</th>
+        <th>Nom</th>
+        <th>Adresse</th>
+        <th>Numéro de téléphone</th>
+        <th>Tension</th>
+        <th>Poids</th>
+        <th>Antécédents médicaux</th>
+        <th>Service affecté</th>
+        <th>Modifier Patient</th>
+        <th>Supprimer Patient</th>
+
+
+      </tr>
+    </thead>
+    <tbody>
+      {% for patient in LPatients %}
+        <tr>
+          <td>{{ patient.Prenom }}</td>
+          <td>{{ patient.Nom }}</td>
+          <td>{{ patient.Adress }}</td>
+          <td>{{ patient.NumeroTel }}</td>
+          <td>{{ patient.tension }}</td>
+          <td>{{ patient.Poids }}</td>
+          <td>{{ patient.AntecedentMed }}</td>
+          <td>{{ patient.ServiceAffecte }}</td>
+          <td>
+            <a href="{% url 'ModifierPatients' patient.id %}">Modifier</a>
+          </td>
+          <td>
+            <a href="{% url 'SupprimerPatients' patient.id %}">Supprimer</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="8">Aucun patient enregistré pour le moment.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <a href="{% url 'AjoutPatients' %}">Ajouter</a>
+
+{% endblock content %}

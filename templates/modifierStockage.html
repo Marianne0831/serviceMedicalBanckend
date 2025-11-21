@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Modifier Médicament{% endblock title %}
+
+{% block content %}
+    <h2>Modification des informations du médicament</h2>
+
+    <!-- Formulaire de modification d'un médicament -->
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Modifier</button>
+    </form>
+
+{% endblock content %}
